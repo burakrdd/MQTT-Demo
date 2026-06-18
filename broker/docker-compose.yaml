@@ -1,0 +1,33 @@
+services:
+  mqtt:
+    image: eclipse-mosquitto:2.1.2-alpine
+    volumes:
+      # Bind mount
+      # host path : container path : mode
+      # host path is the folder on the local machine
+      # container path is the folder inside the container
+      - ./config:/mosquitto/config
+      - ./data:/mosquitto/data
+      - ./log:/mosquitto/log
+
+      # Named volume in case needed
+      # - mqtt_data:/mosquitto/data
+    ports:
+      - 1883:1883
+      - 9001:9001
+    restart: unless-stopped
+
+# it makes the volumes persistent across container restarts
+volumes:
+  # In case named volume is used
+  # mqtt_data:
+  config:
+  data:
+  log:
+
+# Create network for containers to communicate with each other
+networks:
+  default:
+    name: mqtt-network
+
+# Reference https://github.com/sukesh-ak/setup-mosquitto-with-docker
